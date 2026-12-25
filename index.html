@@ -34,12 +34,15 @@ input{text-align:center;font-size:1.4rem;letter-spacing:.2em}
 </main>
 <script>
 const CODE="261220082227";
-const VIDEO=""; /* lien de la vidéo, à ajouter */
+const VIDEO="https://youtu.be/437K5qJ4qZs";
 const D={
 fr:{title:"Le permis d’avoir 18 ans",intro:"Mimi, l’âge adulte ne se donne pas comme ça. Réussis six épreuves pour ouvrir ta surprise.",go:"Commencer l’examen",wrong:"Raté. L’examinateur fronce les sourcils, réessaie.",ok:"Validé",next:"Continuer",lockT:"Ouvre ta surprise",lockP:"Entre le jour et l’heure de ta naissance, au format JJMMAAAAHHMM.",open:"Ouvrir",bad:"Ce n’est pas le bon code. Réfléchis bien à ta naissance.",endT:"Parabéns, Mimi !",endP:["Permis d’avoir 18 ans : accordé.","Tu bosses énormément, tu veux soigner et comprendre les gens, et on est très fiers de toi. Aujourd’hui, pas de révisions : c’est toi qu’on chouchoute.","Joyeux anniversaire ❤️"],vid:"▶ Voir la vidéo de tes proches",again:"Rejouer",reset:"Recommencer",
 jg:["Grande","Petite","Remplir la grande","Remplir la petite","Vider la grande","Vider la petite","Verser la grande dans la petite","Verser la petite dans la grande"],
 rv:["Départ","Arrivée","Traverser avec : ","Traverser sans rien","Aïe, quelqu’un s’est fait manger. On recommence !",["🐺 Loup","🐐 Chèvre","🥬 Chou"]],
 lit:["allumée","éteinte","Case "],
+H:["Les jeunes conducteurs sont plus limités que les autres, qui ont droit à 0,5 g/L.","Pense au gros muscle bien visible qui arrondit l’épaule : la coiffe, elle, est plus profonde.","Le montant qui arrive sur ton compte est celui après les prélèvements, pas avant.","Commence par emmener la chèvre. Tu as le droit de ramener quelqu’un dans l’autre sens.","Remplis la grande, verse-la dans la petite : il reste 2 L. Vide la petite et continue.","Appuie une seule fois sur chacune des trois bougies allumées au départ."],
+solB:"Voir la solution",chr:"Solution disponible dans",nul:"Ohhh t’es nulle 😏",skipB:"Passer à la suite",
+S:["Réponse : 0,2 g/L.","Réponse : le deltoïde.","Réponse : le net payé, après impôt.","Solution : chèvre →, retour seule, loup →, ramène la chèvre ←, chou →, retour seule, chèvre →.","Solution : remplis la petite et verse-la dans la grande (3 L). Remplis la petite et verse : la grande est pleine (5 L), il reste 1 L dans la petite. Vide la grande, verse-y ce 1 L, remplis la petite et verse : 4 L.","Solution : appuie une fois sur chacune des trois bougies allumées au départ (coin en haut à gauche, centre, coin en bas à droite)."],
 Q:[
 ["Épreuve de code","En permis probatoire, quel taux d’alcool dans le sang ne faut-il pas atteindre ?",["0,5 g/L","0,2 g/L","0,8 g/L"],1,"0,2 g/L : en pratique, zéro verre avant de conduire."],
 ["Future kiné","Lequel de ces muscles ne fait PAS partie de la coiffe des rotateurs ?",["Le supra-épineux","Le petit rond","Le deltoïde","Le subscapulaire"],2,"Le deltoïde. L’épaule n’a plus de secrets pour toi."],
@@ -51,6 +54,9 @@ pt:{title:"A carta de ter 18 anos",intro:"Mimi, a idade adulta não se oferece a
 jg:["Grande","Pequeno","Encher o grande","Encher o pequeno","Esvaziar o grande","Esvaziar o pequeno","Passar do grande para o pequeno","Passar do pequeno para o grande"],
 rv:["Partida","Chegada","Atravessar com: ","Atravessar sozinha","Ai, alguém foi comido. Recomeçamos!",["🐺 Lobo","🐐 Cabra","🥬 Couve"]],
 lit:["acesa","apagada","Casa "],
+H:["Os condutores jovens têm um limite mais baixo do que os outros, que podem ter 0,5 g/L.","Pensa no músculo grande e bem visível que arredonda o ombro: o manguito é mais profundo.","O valor que chega à tua conta é o de depois dos descontos, não o de antes.","Começa por levar a cabra. Podes trazer alguém de volta no outro sentido.","Enche o grande, passa para o pequeno: ficam 2 L. Esvazia o pequeno e continua.","Carrega uma só vez em cada uma das três velas acesas no início."],
+solB:"Ver a solução",chr:"Solução disponível dentro de",nul:"Ohhh és péssima 😏",skipB:"Passar à seguinte",
+S:["Resposta: 0,2 g/L.","Resposta: o deltoide.","Resposta: o líquido, depois de impostos.","Solução: cabra →, volta sozinha, lobo →, traz a cabra ←, couve →, volta sozinha, cabra →.","Solução: enche o pequeno e passa-o para o grande (3 L). Enche o pequeno e passa: o grande fica cheio (5 L) e sobra 1 L no pequeno. Esvazia o grande, passa-lhe esse 1 L, enche o pequeno e passa: 4 L.","Solução: carrega uma vez em cada uma das três velas acesas no início (canto superior esquerdo, centro, canto inferior direito)."],
 Q:[
 ["Prova de código","Com carta probatória (França), que taxa de álcool no sangue não se deve atingir?",["0,5 g/L","0,2 g/L","0,8 g/L"],1,"0,2 g/L: na prática, nenhum copo antes de conduzir."],
 ["Futura fisioterapeuta","Qual destes músculos NÃO faz parte do manguito rotador?",["O supra-espinhoso","O redondo menor","O deltoide","O subescapular"],2,"O deltoide. O ombro já não tem segredos para ti."],
@@ -59,19 +65,22 @@ Q:[
 ["Os dois jarros","Tens um jarro de 5 L, outro de 3 L e uma torneira. Obtém exatamente 4 L no grande.","jugs",0,"4 litros certinhos. Boa lógica."],
 ["Apaga as velas","Tocar numa casa muda o seu estado e o das vizinhas (cima, baixo, esquerda, direita). Apaga todas as velas.","lights",0,"Todas apagadas. Podes pedir um desejo."]]}
 };
-let L="fr",cur=start,i=0;
+let L="fr",cur=start,i=0,tries=0,stage=-1,tm=0,t0=0;
 const $=id=>document.getElementById(id),d=()=>D[L],Q=()=>d().Q;
 const show=h=>{$("app").innerHTML=h};
 function btn(o,t,f,c){const b=document.createElement("button");b.textContent=t;if(c)b.className=c;b.onclick=f;o.appendChild(b);return b}
 function setL(l){L=l;document.documentElement.lang=l;$("lfr").setAttribute("aria-pressed",l==="fr");$("lpt").setAttribute("aria-pressed",l==="pt");$("lfr").style.background=l==="fr"?"var(--sun)":"transparent";$("lpt").style.background=l==="pt"?"var(--sun)":"transparent";$("lfr").style.color=$("lpt").style.color=l?"var(--ink)":"";if(l==="fr")$("lfr").style.color="#1d1b4b";else $("lpt").style.color="#1d1b4b";cur()}
 function start(){cur=start;i=0;show(`<h1>${d().title}</h1><p>${d().intro}</p><button class="go" id="b">${d().go}</button>`);$("b").onclick=ask}
-function ask(){cur=ask;const q=Q()[i];show(`<div class="card"><p class="step">${i+1}/${Q().length}</p><h2>${q[0]}</h2><p>${q[1]}</p><div id="o"></div><p id="fb" role="status"></p></div>`);
-if(q[2] instanceof Array){q[2].forEach((t,n)=>btn($("o"),t,()=>{if(n!==q[3])$("fb").textContent=d().wrong;else win()}));return}
-({river,jugs,lights})[q[2]]();btn($("o").parentNode,d().reset,ask)}
-function win(){i++;wscr()}
+function ask(){cur=ask;const q=Q()[i];if(stage!==i){stage=i;tries=0;t0=Date.now()}show(`<div class="card"><p class="step">${i+1}/${Q().length}</p><p class="step" id="chrono"></p><h2>${q[0]}</h2><p>${q[1]}</p><div id="o"></div><p id="fb" role="status"></p><p id="hint"></p></div>`);hint();clearInterval(tm);tick();tm=setInterval(tick,1000);
+if(q[2] instanceof Array){q[2].forEach((t,n)=>btn($("o"),t,()=>{if(n!==q[3]){tries++;$("fb").textContent=d().wrong;hint()}else win()}));return}
+({river,jugs,lights})[q[2]]();btn($("o").parentNode,d().reset,()=>{tries++;ask()})}
+function hint(){const h=$("hint");if(h)h.textContent=tries>=2?"💡 "+d().H[i]:""}
+function solBtn(){const o=$("o");if(!o||$("solb"))return;const c=o.parentNode,b=btn(c,d().solB,()=>{b.remove();const p=document.createElement("p");p.innerHTML="<b>"+d().S[i]+"</b>";c.appendChild(p);btn(c,d().skipB,win,"go")});b.id="solb"}
+function tick(){const c=$("chrono");if(!c){clearInterval(tm);return}const s=Math.max(0,180-Math.floor((Date.now()-t0)/1e3));if(s>0){c.textContent="⏱ "+d().chr+" "+Math.floor(s/60)+":"+String(s%60).padStart(2,"0");return}clearInterval(tm);c.textContent=d().nul;solBtn()}
+function win(){clearInterval(tm);i++;wscr()}
 function wscr(){cur=wscr;show(`<div class="card"><h2>${d().ok}</h2><p>${Q()[i-1][4]}</p><button class="go" id="b">${d().next}</button></div>`);$("b").onclick=i<Q().length?ask:lock}
 function jugs(){let a=0,b=0;const o=$("o"),t=d().jg;const draw=()=>{if(a===4){win();return}o.innerHTML=`<p><b>${t[0]} : ${a} / 5 L<br>${t[1]} : ${b} / 3 L</b></p>`;[[t[2],()=>a=5],[t[3],()=>b=3],[t[4],()=>a=0],[t[5],()=>b=0],[t[6],()=>{const v=Math.min(a,3-b);a-=v;b+=v}],[t[7],()=>{const v=Math.min(b,5-a);b-=v;a+=v}]].forEach(([x,f])=>btn(o,x,()=>{f();draw()}))};draw()}
-function river(){const r=d().rv,N=r[5];let p=[0,0,0],m=0;const o=$("o"),fb=$("fb");const side=s=>N.filter((x,n)=>p[n]===s).join(", ")||"–";const draw=()=>{o.innerHTML=`<p><b>${r[0]}${m?"":" 🛶"} :</b> ${side(0)}<br><b>${r[1]}${m?" 🛶":""} :</b> ${side(1)}</p>`;const go=k=>{if(k>=0)p[k]=1-m;m=1-m;const un=n=>p[n]!==m;if(un(1)&&((un(0)&&p[0]===p[1])||(un(2)&&p[2]===p[1]))){p=[0,0,0];m=0;fb.textContent=r[4]}else fb.textContent="";if(p.every(x=>x)){fb.textContent="";win()}else draw()};N.forEach((x,n)=>{if(p[n]===m)btn(o,r[2]+x,()=>go(n))});btn(o,r[3],()=>go(-1))};draw()}
+function river(){const r=d().rv,N=r[5];let p=[0,0,0],m=0;const o=$("o"),fb=$("fb");const side=s=>N.filter((x,n)=>p[n]===s).join(", ")||"–";const draw=()=>{o.innerHTML=`<p><b>${r[0]}${m?"":" 🛶"} :</b> ${side(0)}<br><b>${r[1]}${m?" 🛶":""} :</b> ${side(1)}</p>`;const go=k=>{if(k>=0)p[k]=1-m;m=1-m;const un=n=>p[n]!==m;if(un(1)&&((un(0)&&p[0]===p[1])||(un(2)&&p[2]===p[1]))){p=[0,0,0];m=0;fb.textContent=r[4];tries++;hint()}else fb.textContent="";if(p.every(x=>x)){fb.textContent="";win()}else draw()};N.forEach((x,n)=>{if(p[n]===m)btn(o,r[2]+x,()=>go(n))});btn(o,r[3],()=>go(-1))};draw()}
 function lights(){const s=[1,0,0,0,1,0,0,0,1],o=$("o"),l=d().lit;o.style.cssText="display:grid;grid-template-columns:repeat(3,1fr);gap:8px";const draw=()=>{o.innerHTML="";s.forEach((v,n)=>{const b=btn(o,v?"🕯️":"·",()=>{[n,n-3,n+3,n%3?n-1:-1,n%3<2?n+1:-1].forEach(k=>{if(k>=0&&k<9)s[k]^=1});if(s.includes(1))draw();else win()});b.setAttribute("aria-label",l[2]+(n+1)+", "+l[v?0:1]);b.style.cssText="text-align:center;font-size:1.8rem;height:80px;margin:0"})};draw()}
 function lock(){cur=lock;show(`<div class="card"><h2>${d().lockT}</h2><p>${d().lockP}</p><input id="c" inputmode="numeric" maxlength="14" autocomplete="off" aria-label="Code"><button class="go" id="b">${d().open}</button><p id="fb" role="status"></p></div>`);$("b").onclick=()=>{if($("c").value.replace(/\D/g,"")!==CODE){$("fb").textContent=d().bad;return}end()}}
 function end(){cur=end;const e=d().endP;show(`<h1>${d().endT}</h1><div class="card"><p>${e[0]}</p><p>${e[1]}</p><p>${e[2]}</p></div>${VIDEO?`<a class="go" href="${VIDEO}" target="_blank" rel="noopener">${d().vid}</a>`:""}<button id="b">${d().again}</button>`);$("b").onclick=start}
